@@ -10,20 +10,21 @@ def challenge1(N: int) -> int:
     return A - x
 
 
-# From our workings we saw: sqrt(N) <= A < sqrt(N) + 2^20
+# We showed: sqrt(N) <= A < sqrt(N) + 2^20
 def challenge2(N: int) -> int:
     A = isqrt(N - 1) + 1
 
+    # i = {A, A+1, ... A + 2^20}
     for i in range(A, A + 1 << 20):
-        x = isqrt((A * A) - N)
-        candidate_prime = A - x
+        x = isqrt((i * i) - N)
+        candidate_prime = i - x
         if N % candidate_prime == 0:
             return candidate_prime
 
     raise Exception("Not found")
 
 
-# From our workings, A = (3p + 2q) / 2 is not in integer, but a = 2A is an integer.
+# We saw, A = (3p + 2q) / 2 is not in integer, but a = 2A is an integer.
 # We showed (A - sqrt(6N)) < 1, then (a - sqrt(24N)) < 1; so a = ceil(sqrt(24N)).
 # Then x = sqrt(A^2 - 6N)  =>  2x = sqrt(a^2 - 24N) = | 3p - 2q |.
 # Since we have that |3p - 2q| < N^(1/4), then we could have that either 3p < 2q, or 2q < 3p.
@@ -31,9 +32,11 @@ def challenge2(N: int) -> int:
 def challenge3(N: int) -> int:
     a = isqrt((24 * N) - 1) + 1
     two_x = isqrt((a * a) - (24 * N))
-    candidate = a - two_x
 
-    assert (a - ((24 * N) ** 0.5)) < 1
+    # 2x = sqrt(a^2 - 24N) => (2x)^2 = a^2 - 24N
+    assert (two_x * two_x) == (a * a) - (24 * N)
+
+    candidate = a - two_x
 
     if N % (candidate // 6) == 0:
         return (candidate // 6)
@@ -64,7 +67,7 @@ def challenge4(N: int, C: int) -> str:
     assert m[:1] == b"\x02"
 
     # PKCS1 separator: "0x00"
-    sep_idx: int = m.rindex(b"\x02")
+    sep_idx: int = m.rindex(b"\x00")
 
     return m[sep_idx + 1 : ]
 
