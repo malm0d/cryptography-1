@@ -33,7 +33,8 @@ def challenge3(N: int) -> int:
     a = isqrt((24 * N) - 1) + 1
     two_x = isqrt((a * a) - (24 * N))
 
-    # 2x = sqrt(a^2 - 24N) => (2x)^2 = a^2 - 24N
+    # 2x = sqrt(a^2 - 24N) overflows - by floating point
+    # => (2x)^2 = a^2 - 24N
     assert (two_x * two_x) == (a * a) - (24 * N)
 
     candidate = a - two_x
